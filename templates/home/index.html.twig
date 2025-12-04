@@ -1,0 +1,49 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Hello HomeController!{% endblock %}
+
+{% block body %}
+<div class="row mt-5 mb-3">
+    <div class="col d-flex align-items-center">
+        <h1>Mostrar Registros</h1>
+        <a href="{{path('crud_show')}}" class="btn btn-primary ms-auto">Listar<i class="bi bi-plus-circle" style="margin-left: 8px;"></i></a>
+
+    </div>
+
+    <div class="table-responsive">
+        <table class="table table-bordered table-hover">
+            <thead>
+                <tr>
+                    <th class="text-center">ID</th>
+                    <th class="text-center">Nombre del proyecto</th>
+                    <th class="text-center">Usuario</th>
+                    <th class="text-center">Descripcion</th>
+                    <th class="text-center">Tarifa</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% if (tasks|length >0) %}
+                    {% for item in tasks %}
+                        <tr>
+                            <td class="text-center">{{item.id}}</td>
+                            <td class="text-center">{{item.project}}</td>
+                            <td class="text-center">{{item.user}}</td>
+                            <td class="text-center">{{item.description}}</td>
+                            <td class="text-center">{{item.rate}}</td>
+                        </tr>
+                        
+                    {% endfor %}
+                {% else %}
+                    <tr>
+                        <td colspan="5" class="text-center">Sin registros</td>
+                    </tr>
+                
+                {% endif %}
+                
+            </tbody>
+
+        </table>
+    </div>
+</div>
+{% endblock %}
